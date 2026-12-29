@@ -4,6 +4,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-runtime-339933)
 ![Express](https://img.shields.io/badge/Express-4.x-000000)
 ![MongoDB](https://img.shields.io/badge/MongoDB-database-47A248)
+[![TechTrove CI](https://github.com/afooh1/Sales-Management-and-Invoice-Generation-System/actions/workflows/ci.yml/badge.svg)](https://github.com/afooh1/Sales-Management-and-Invoice-Generation-System/actions/workflows/ci.yml)
 
 A database-backed sales and inventory management web application for an electronics shop. TechTrove brings customer records, product inventory, sales transactions, loyalty points, downloadable invoices and reports together in one server-rendered interface.
 

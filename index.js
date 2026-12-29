@@ -23,16 +23,19 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 // Connect to MongoDB
+const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri) {
+  throw new Error("MONGODB_URI is required");
+}
+
 mongoose
-  .connect(
-    "mongodb+srv://mdijas555:Ironman21@cluster0.bmquj.mongodb.net/ComputerShop?retryWrites=true&w=majority&appName=Cluster0",
-    {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    }
-  )
-  .then(() => console.log("✅ Connected to MongoDB"))
-  .catch((err) => console.error("❌ Failed to connect to MongoDB:", err));
+  .connect(mongoUri)
+  .then(() => console.log("Connected to MongoDB"))
+  .catch((err) => {
+    console.error("MongoDB connection failed:", err.message);
+    process.exit(1);
+  });
 
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));

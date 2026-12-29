@@ -12,34 +12,34 @@ const validProduct = {
   stock: 10
 };
 
-test("Product accepts valid information", () => {
+test("Product accepts valid information", async () => {
   const product = new Product(validProduct);
-  assert.equal(product.validateSync(), undefined);
+  await assert.doesNotReject(() => product.validate());
 });
 
-test("Product rejects a negative price", () => {
+test("Product rejects a negative price", async () => {
   const product = new Product({
     ...validProduct,
     price: -100
   });
 
-  assert.ok(product.validateSync()?.errors.price);
+  await assert.rejects(() => product.validate(), err => Boolean(err.errors?.price));
 });
 
-test("Product rejects negative stock", () => {
+test("Product rejects negative stock", async () => {
   const product = new Product({
     ...validProduct,
     stock: -5
   });
 
-  assert.ok(product.validateSync()?.errors.stock);
+  await assert.rejects(() => product.validate(), err => Boolean(err.errors?.stock));
 });
 
-test("Product rejects an unsupported category", () => {
+test("Product rejects an unsupported category", async () => {
   const product = new Product({
     ...validProduct,
     category: "Invalid Category"
   });
 
-  assert.ok(product.validateSync()?.errors.category);
+  await assert.rejects(() => product.validate(), err => Boolean(err.errors?.category));
 });

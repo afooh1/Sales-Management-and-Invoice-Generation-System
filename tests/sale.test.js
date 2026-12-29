@@ -19,30 +19,30 @@ const validSale = {
   status: "Completed"
 };
 
-test("Sale accepts valid information", () => {
+test("Sale accepts valid information", async () => {
   const sale = new Sale(validSale);
-  assert.equal(sale.validateSync(), undefined);
+  await assert.doesNotReject(() => sale.validate());
 });
 
-test("Sale rejects a negative total", () => {
+test("Sale rejects a negative total", async () => {
   const sale = new Sale({
     ...validSale,
     totalAmount: -200
   });
 
-  assert.ok(sale.validateSync()?.errors.totalAmount);
+  await assert.rejects(() => sale.validate(), err => Boolean(err.errors?.totalAmount));
 });
 
-test("Sale rejects an invalid payment method", () => {
+test("Sale rejects an invalid payment method", async () => {
   const sale = new Sale({
     ...validSale,
     paymentMethod: "Invalid Payment"
   });
 
-  assert.ok(sale.validateSync()?.errors.paymentMethod);
+  await assert.rejects(() => sale.validate(), err => Boolean(err.errors?.paymentMethod));
 });
 
-test("Sale rejects a quantity below one", () => {
+test("Sale rejects a quantity below one", async () => {
   const sale = new Sale({
     ...validSale,
     items: [
@@ -53,5 +53,5 @@ test("Sale rejects a quantity below one", () => {
     ]
   });
 
-  assert.ok(sale.validateSync()?.errors["items.0.quantity"]);
+  await assert.rejects(() => sale.validate(), err => Boolean(err.errors?.["items.0.quantity"]));
 });

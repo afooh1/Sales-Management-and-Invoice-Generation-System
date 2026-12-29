@@ -10,30 +10,30 @@ const validCustomer = {
   address: "123 Test Street"
 };
 
-test("Customer accepts valid information", () => {
+test("Customer accepts valid information", async () => {
   const customer = new Customer(validCustomer);
-  assert.equal(customer.validateSync(), undefined);
+  await assert.doesNotReject(() => customer.validate());
 });
 
-test("Customer rejects an invalid email address", () => {
+test("Customer rejects an invalid email address", async () => {
   const customer = new Customer({
     ...validCustomer,
     email: "invalid-email"
   });
 
-  assert.ok(customer.validateSync()?.errors.email);
+  await assert.rejects(() => customer.validate(), err => Boolean(err.errors?.email));
 });
 
-test("Customer requires a name", () => {
+test("Customer requires a name", async () => {
   const customer = new Customer({
     ...validCustomer,
     name: ""
   });
 
-  assert.ok(customer.validateSync()?.errors.name);
+  await assert.rejects(() => customer.validate(), err => Boolean(err.errors?.name));
 });
 
-test("Customer starts with zero loyalty points", () => {
+test("Customer starts with zero loyalty points", async () => {
   const customer = new Customer(validCustomer);
   assert.equal(customer.loyaltyPoints, 0);
 });
